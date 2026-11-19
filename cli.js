@@ -1,5 +1,5 @@
 import { pool } from "./db.js";
-import { getTasks, addTask, completeTask, deleteTask } from "./taskService.js";
+import { getTasks, addTask, completeTask, deleteTask } from "./services/taskService.js";
 
 // Usage:
 //   node cli.js add Buy milk
