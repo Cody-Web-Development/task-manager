@@ -1,0 +1,70 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f7f6f1;
+  color: #14181f;
+  margin: 0;
+}
+
+main {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+form input {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 16px;
+}
+
+button {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd8c8;
+}
+
+li span {
+  flex: 1;
+}
+
+li small {
+  color: #6b7280;
+}
+
+.done span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.error {
+  color: #b42318;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.filters .active {
+  font-weight: 700;
+}

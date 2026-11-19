@@ -1,41 +1,44 @@
-# Day 2 — Activity 2: Task Manager REST API on PostgreSQL
+# Day 3 — Activity 3: Task Manager frontend
 
-Turn your Day 1 data layer into a full CRUD API. Tomorrow's React app will call it.
+Build a React UI for your API: list, add, complete, delete and filter tasks.
+The React app lives in `client/`; the API stays in the project root.
 
-| Method | Endpoint | Description | Success |
-| --- | --- | --- | --- |
-| GET | `/api/tasks` | List tasks; supports `?completed=true/false` | 200 |
-| GET | `/api/tasks/:id` | Get one task | 200 |
-| POST | `/api/tasks` | Create a task (`title` required) | 201 |
-| PUT | `/api/tasks/:id` | Update `title` and/or `completed` | 200 |
-| DELETE | `/api/tasks/:id` | Delete a task | 204 |
+```bash
+# Terminal 1 — the API (project root)
+npm install
+npm run dev              # http://localhost:3000
 
-Every endpoint returns `400` for invalid input and `404` when the task doesn't exist (except the list).
+# Terminal 2 — the React app
+cd client
+cp .env.example .env
+npm install
+npm run dev              # http://localhost:5173
+```
 
 ## Steps
 
-1. **Set up Express:** `npm install express cors` and `npm install -D nodemon`.
-   Move `taskService.js` into `services/` and fix its import (`../db.js`) and the one in `cli.js`.
-   Add scripts: `"dev": "nodemon server.js"`, `"start": "node server.js"`.
-2. **Extend taskService:** add an optional `completed` filter to `getTasks`, and a new
-   `updateTask(id, { title, completed })` using `COALESCE`.
-3. **Router and app.js:** create `routes/tasks.js`, `app.js` and `server.js`.
-4. **Controllers:** write `getAll`, `getOne`, `create`, `update` and `remove` in
-   `controllers/taskController.js`.
-5. **Validation and errors:** reject invalid ids with 400; add a 404 handler and an error handler in `app.js`.
-6. **Test:** save one request per case in Postman or Thunder Client and export the collection.
+1. **Setup:** run both servers as above.
+2. **API helper:** in `client/src/api.js`, `getTasks` and `createTask` are done.
+   Write `updateTask(id, changes)` and `deleteTask(id)`.
+3. **Load tasks:** `App.jsx` already loads tasks. Write `TaskList` (render a `TaskItem` per task,
+   and "No tasks yet." for an empty list).
+4. **Add tasks:** write `TaskForm` (controlled input) and `handleAdd` in `App`.
+5. **Toggle and delete:** `TaskItem` is done. Write `handleToggle` and `handleDelete` in `App`
+   and pass them down through `TaskList`.
+6. **Filter and count:** `FilterBar` is done. Add a `filter` state in `App`, load with
+   `api.getTasks(FILTERS[filter])`, add `filter` to the effect's dependency array,
+   and show how many tasks in the list are not completed.
+7. **Polish and demo:** loading, empty and error states; no console warnings.
 
 ## Done when
 
-- [ ] All 5 endpoints work, return the right status codes, and change data in PostgreSQL
-- [ ] Every query is parameterized
-- [ ] Errors return JSON, such as `{ "error": "Task not found" }`
-- [ ] Code is split into routes, controllers, services and `db.js`
-- [ ] CORS is enabled for tomorrow's React app
+- [ ] At least 4 components that pass data with props
+- [ ] All CRUD actions work end to end and persist in PostgreSQL after a refresh
+- [ ] Loading, empty and error states are handled
+- [ ] Lists use the database `id` as `key`; no console errors
 
 ## Stretch goals
 
-- Pagination with `?page=1&limit=10` using `LIMIT` / `OFFSET`
-- A `priority` column with a `CHECK` constraint
-- A `categories` table with a foreign key, returned with a `JOIN`
-- One test with `supertest` that imports `app.js`
+- Edit a task's title inline
+- Move the API calls into a `useTasks` custom hook
+- Style it with Tailwind CSS
