@@ -21,12 +21,11 @@ export const createTask = (title) =>
     body: JSON.stringify({ title }),
   });
 
-// TODO: PUT /api/tasks/:id with a JSON body of changes, e.g. { completed: true }
-export const updateTask = (id, changes) => {
-  throw new Error("updateTask is not implemented yet");
-};
+export const updateTask = (id, changes) =>
+  request(`/api/tasks/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(changes),
+  });
 
-// TODO: DELETE /api/tasks/:id (returns null)
-export const deleteTask = (id) => {
-  throw new Error("deleteTask is not implemented yet");
-};
+export const deleteTask = (id) =>
+  request(`/api/tasks/${id}`, { method: "DELETE" });
