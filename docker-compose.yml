@@ -1,0 +1,22 @@
+# PostgreSQL for the training, as a fallback to a local install.
+#   docker compose up -d      start the database
+#   docker compose down       stop it (data is kept)
+#   docker compose down -v    stop it and delete all data
+# On first start it creates the task_manager database and runs schema.sql and seed.sql.
+services:
+  db:
+    image: postgres:17
+    container_name: pg-training
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: task_manager
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+
+volumes:
+  pgdata:
