@@ -9,6 +9,11 @@ export async function getTasks() {
   return rows;
 }
 
+export async function getTaskById(id) {
+  const { rows } = await pool.query("SELECT * FROM tasks WHERE id = $1", [id]);
+  return rows[0] ?? null;
+}
+
 export async function addTask(title) {
   const { rows } = await pool.query(
     "INSERT INTO tasks (title) VALUES ($1) RETURNING *",
@@ -17,19 +22,15 @@ export async function addTask(title) {
   return rows[0];
 }
 
-// TODO: return the task with this id, or null if there is none.
-export async function getTaskById(id) {
-  throw new Error("getTaskById is not implemented yet");
-}
-
-// TODO: set completed = true and return the updated task, or null.
-// Hint: UPDATE ... RETURNING *
 export async function completeTask(id) {
-  throw new Error("completeTask is not implemented yet");
+  const { rows } = await pool.query(
+    "UPDATE tasks SET completed = true WHERE id = $1 RETURNING *",
+    [id]
+  );
+  return rows[0] ?? null;
 }
 
-// TODO: delete the task and return true if a row was deleted.
-// Hint: rowCount
 export async function deleteTask(id) {
-  throw new Error("deleteTask is not implemented yet");
+  const { rowCount } = await pool.query("DELETE FROM tasks WHERE id = $1", [id]);
+  return rowCount > 0;
 }
